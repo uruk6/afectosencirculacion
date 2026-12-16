@@ -120,7 +120,13 @@
       const nodo = document.querySelector(selector);
       if (nodo) nodo.setAttribute(atributo, valor);
     };
-    poner('link[rel="canonical"]', 'href', direccion);
+    let canonica = document.querySelector('link[rel="canonical"]');
+    if (!canonica) {
+      canonica = document.createElement('link');
+      canonica.rel = 'canonical';
+      document.head.appendChild(canonica);
+    }
+    canonica.href = direccion;
     poner('meta[name="description"]', 'content', resumen);
     poner('meta[property="og:title"]', 'content', `${tema.pregunta} · Afectos en circulación`);
     poner('meta[property="og:description"]', 'content', resumen);
