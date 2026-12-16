@@ -1,0 +1,100 @@
+/* Equipo en círculo giratorio (lo crea js/circulo-equipo.js) */
+.equipo[hidden] { display: none; }
+
+.circulo { --lado: min(100%, 62rem, max(54rem, 100vh - 5rem)); margin-inline: auto; width: var(--lado); container-type: inline-size; }
+
+.circulo__pista { position: relative; width: 100%; aspect-ratio: 1; }
+
+.circulo__persona {
+  --ancho: 18cqw;
+  position: absolute;
+  left: calc(50% + var(--x) * 40cqw);
+  top: calc(50% + var(--y) * 40cqw);
+  translate: -50% -50%;
+  width: var(--ancho);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border: 0;
+  border-radius: var(--radio-m);
+  background: none;
+  color: var(--color-texto);
+  font: inherit;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.circulo__retrato {
+  width: 58%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 50%;
+  border: 3px solid var(--superficie);
+  outline: 1px solid var(--borde);
+}
+
+.circulo__persona[aria-expanded="true"] .circulo__retrato { outline: 3px solid var(--acento-texto); }
+
+.circulo__nombre { font-family: var(--fuente-titulos); font-size: var(--fs-300); font-weight: 600; }
+
+.circulo__rol { font-size: var(--fs-300); color: var(--acento-texto); }
+
+/* Panel central: cabe dentro del anillo de retratos */
+.circulo__panel {
+  text-align: center;
+  color: var(--color-texto);
+}
+
+.circulo__foto-grande {
+  width: 4.5rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 50%;
+  margin-inline: auto;
+}
+
+.circulo__titulo { font-size: var(--fs-400); line-height: 1.2; margin-block: var(--s-2) var(--s-1); }
+
+.circulo__cargo { font-size: var(--fs-300); font-weight: 600; color: var(--acento-texto); }
+
+.circulo__texto, .circulo__invitacion { font-size: var(--fs-300); color: var(--color-suave); margin-top: var(--s-2); line-height: 1.45; }
+
+.circulo__cerrar { margin-top: var(--s-3); }
+
+.circulo__pausa { display: block; margin: var(--s-4) auto 0; }
+
+.circulo__pausa[hidden] { display: none; }
+
+@media (min-width: 800px) {
+  .circulo { position: relative; }
+
+  .circulo__panel {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: 43cqw;
+  }
+
+  .circulo__cerrar { display: none; }
+}
+
+@media (max-width: 1000px) and (min-width: 800px) {
+  .circulo__foto-grande { width: 5rem; }
+  .circulo__texto { font-size: 0.75rem; }
+}
+
+@media (max-width: 799px) {
+  .circulo { --lado: 100%; }
+  .circulo__pista { aspect-ratio: 2 / 3; }
+  .circulo__persona { --ancho: 30cqw; left: calc(50% + var(--x) * 34cqw); top: calc(50% + var(--y) * 52cqw); }
+  .circulo__retrato { width: 60%; }
+  .circulo__nombre, .circulo__rol { font-size: 0.7rem; line-height: 1.15; }
+  .circulo__panel { margin-top: var(--s-4); }
+  .circulo__panel.es-abierto { padding: var(--s-4); background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-l); }
+}
