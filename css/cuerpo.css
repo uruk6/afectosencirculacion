@@ -30,6 +30,7 @@
 .fondo-cuerpo canvas {
   width: 100%;
   height: 100%;
+  opacity: 0.35; /* de fondo: el cuerpo no debe competir con el texto */
 }
 
 .pagina-cuerpo > header,

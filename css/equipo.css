@@ -88,3 +88,12 @@
   font-size: var(--fs-300);
   color: var(--color-suave);
 }
+
+/* En pantallas anchas, tres por fila: así la primera reúne a Salomé, Valentina y la dirección */
+@media (min-width: 900px) {
+  .equipo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+}
